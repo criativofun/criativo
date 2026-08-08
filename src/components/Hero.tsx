@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Pencil, Heart, Sparkles } from "lucide-react";
+import { ArrowRight, Pencil, Heart, Sparkles, UsersRound } from "lucide-react";
 import { Link } from "react-router-dom";
 import DrawingShowcase from "./DrawingShowcase";
 
@@ -47,17 +47,54 @@ const Hero = () => {
             e o transforma em uma história ilustrada para vocês guardarem juntos.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-            <Link to="/create" className="w-full sm:w-auto">
-              <Button size="xl" variant="playful" className="w-full sm:w-auto rounded-full group">
-                Dar vida a um desenho
-                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </Link>
-            <a href="#como-funciona" className="w-full sm:w-auto">
-              <Button size="xl" variant="outline" className="w-full sm:w-auto rounded-full border-2">
-                Ver como funciona
-              </Button>
+          <div className="pt-3">
+            <p className="mb-3 text-sm font-extrabold uppercase tracking-[.16em] text-muted-foreground">
+              Escolha como quer começar
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Link
+                to="/create"
+                className="group rounded-3xl border-2 border-primary bg-white p-5 text-left shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl"
+              >
+                <span className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-primary text-white shadow-md">
+                  <Pencil size={24} />
+                </span>
+                <span className="block font-display text-xl font-extrabold text-foreground">
+                  Dar vida a um desenho
+                </span>
+                <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                  A IA transforma o desenho da criança em personagem e aventura.
+                </span>
+                <span className="mt-4 inline-flex items-center font-extrabold text-primary">
+                  Criar com um desenho
+                  <ArrowRight className="ml-2 transition-transform group-hover:translate-x-1" size={18} />
+                </span>
+              </Link>
+
+              <Link
+                to="/familia"
+                className="group relative overflow-hidden rounded-3xl border-2 border-accent bg-white p-5 text-left shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl"
+              >
+                <span className="absolute right-4 top-4 rounded-full bg-accent/15 px-3 py-1 text-xs font-black uppercase tracking-wide text-accent-dark">
+                  Novo
+                </span>
+                <span className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-accent text-white shadow-md">
+                  <UsersRound size={25} />
+                </span>
+                <span className="block font-display text-xl font-extrabold text-foreground">
+                  Criar meu elenco
+                </span>
+                <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                  Monte adultos, crianças e pets como em um criador de personagens.
+                </span>
+                <span className="mt-4 inline-flex items-center font-extrabold text-accent-dark">
+                  Montar personagens
+                  <ArrowRight className="ml-2 transition-transform group-hover:translate-x-1" size={18} />
+                </span>
+              </Link>
+            </div>
+            <a href="#como-funciona" className="mt-4 inline-flex text-sm font-bold text-muted-foreground underline-offset-4 hover:text-primary hover:underline">
+              Entenda como o crIAtivo funciona
             </a>
           </div>
         </div>
