@@ -8,7 +8,7 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const menuItems = [
-    { label: "Como funciona", href: "/#como-funciona" },
+    { label: "Modos de criação", href: "/#modos" },
     { label: "Sobre", href: "/sobre" },
   ];
 
@@ -36,7 +36,7 @@ const Header = () => {
             <Button variant="ghost" size="sm" className="font-bold">
               Entrar
             </Button>
-            <Link to="/create">
+            <Link to="/#modos">
               <Button size="lg" className="rounded-full font-bold">
                 Começar
               </Button>
@@ -70,7 +70,7 @@ const Header = () => {
                 <Button variant="outline" size="lg" className="rounded-full font-bold">
                   Entrar
                 </Button>
-                <Link to="/create" onClick={() => setIsMenuOpen(false)}>
+                <Link to="/#modos" onClick={() => setIsMenuOpen(false)}>
                   <Button size="lg" className="w-full rounded-full font-bold">
                     Começar
                   </Button>

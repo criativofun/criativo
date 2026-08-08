@@ -8,6 +8,7 @@ import Create from "./pages/Create";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import FamilyStudio from "./pages/FamilyStudio";
+import { CastMode, DrawingMode } from "./pages/CreationMode";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,8 @@ const App = () => (
           <Route path="/sobre" element={<About />} />
           <Route path="/contato" element={<Contact />} />
           <Route path="/familia" element={<FamilyStudio />} />
+          <Route path="/desenho" element={<DrawingMode />} />
+          <Route path="/elenco" element={<CastMode />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
