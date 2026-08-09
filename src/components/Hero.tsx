@@ -1,7 +1,7 @@
 import { ArrowRight, Pencil, Sparkles, UsersRound } from "lucide-react";
 import { Link } from "react-router-dom";
 import drawingModeImage from "@/assets/mode-drawing-ai.webp";
-import familyModeImage from "@/assets/mode-family-cast.webp";
+import familyModeImage from "@/assets/mode-family-cast-2d.webp";
 
 const creationModes = [
   {
