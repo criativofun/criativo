@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import DrawingShowcase from "@/components/DrawingShowcase";
 import drawingModeImage from "@/assets/mode-drawing-ai.webp";
-import familyModeImage from "@/assets/mode-family-cast.webp";
+import familyModeImage from "@/assets/mode-family-cast-2d.webp";
 
 type ModeConfig = {
   eyebrow: string;
