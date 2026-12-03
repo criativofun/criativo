@@ -1,9 +1,11 @@
-import { ArrowLeft, ArrowRight, BookOpen, Check, Pencil, Sparkles, UsersRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Pencil, UsersRound } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import DrawingShowcase from "@/components/DrawingShowcase";
-import drawingModeImage from "@/assets/mode-drawing-ai.webp";
-import familyModeImage from "@/assets/mode-family-cast-2d.webp";
+import drawingModeImage from "@/assets/exemplos/dragao-saindo-do-papel.webp";
+import familyModeImage from "@/assets/exemplos/familia-figurinhas.webp";
 
 type ModeConfig = {
   eyebrow: string;
@@ -54,54 +56,50 @@ const castConfig: ModeConfig = {
 function CreationMode({ config }: { config: ModeConfig }) {
   const Icon = config.icon;
   return (
-    <div className="min-h-screen bg-[#f7f8fc]">
+    <div className="min-h-screen">
       <Header />
       <main>
         <section className="container mx-auto px-4 py-9 md:py-14">
-          <Link to="/" className="mb-7 inline-flex items-center gap-2 text-sm font-bold text-muted-foreground hover:text-primary">
+          <Link to="/" className="mb-7 inline-flex items-center gap-2 text-sm font-bold text-muted-foreground hover:text-foreground">
             <ArrowLeft size={17} /> Voltar para as opções
           </Link>
           <div className="grid items-center gap-9 lg:grid-cols-2 lg:gap-14">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-black uppercase tracking-[.15em] text-primary shadow-sm">
-                <Icon size={17} /> {config.eyebrow}
-              </span>
-              <h1 className="mt-6 font-display text-4xl font-black leading-[1.08] md:text-5xl">{config.title}</h1>
+              <p className="inline-flex -rotate-2 items-center gap-2 bg-secondary px-3 py-1 font-display text-lg font-bold">
+                <Icon size={18} /> {config.eyebrow}
+              </p>
+              <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] md:text-5xl">{config.title}</h1>
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{config.description}</p>
               <div className="mt-7 space-y-3">
-                {config.highlights.map((highlight) => <p key={highlight} className="flex items-center gap-3 font-bold"><span className="grid h-6 w-6 place-items-center rounded-full bg-primary/10 text-primary"><Check size={15} /></span>{highlight}</p>)}
+                {config.highlights.map((highlight) => <p key={highlight} className="flex items-center gap-3 font-bold"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-foreground bg-secondary"><Check size={15} strokeWidth={3} /></span>{highlight}</p>)}
               </div>
-              <Link to={config.startHref} className="mt-8 inline-flex items-center rounded-full bg-primary px-7 py-4 font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-dark">
-                {config.startLabel}<ArrowRight className="ml-2" size={20} />
-              </Link>
+              <Button asChild size="xl" className="mt-9">
+                <Link to={config.startHref}>{config.startLabel}<ArrowRight /></Link>
+              </Button>
             </div>
-            <div className="overflow-hidden rounded-[2rem] shadow-2xl">
+            <div className="folha relative rotate-1 p-3">
+              <span className="fita -left-5 top-4 -rotate-[38deg]" aria-hidden="true" />
+              <span className="fita -right-5 top-4 rotate-[38deg]" aria-hidden="true" />
               <img src={config.image} alt="" className="aspect-[16/10] h-full w-full object-cover" />
             </div>
           </div>
         </section>
 
-        <section className="border-y bg-white py-14 md:py-20">
+        <section className="border-y border-border/70 bg-card/60 py-14 md:py-20">
           <div className="container mx-auto px-4">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-black uppercase tracking-[.18em] text-accent">Como funciona</p>
-              <h2 className="mt-2 font-display text-3xl font-black md:text-4xl">Uma experiência simples para criar juntos</h2>
+              <h2 className="text-4xl font-extrabold md:text-5xl">Como funciona</h2>
             </div>
             <div className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
-              {config.steps.map((step, index) => <article key={step.title} className="rounded-3xl border bg-[#f9fafc] p-6 shadow-sm"><span className="grid h-10 w-10 place-items-center rounded-full bg-secondary text-lg font-black">{index + 1}</span><h3 className="mt-5 font-display text-xl font-black">{step.title}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{step.description}</p></article>)}
+              {config.steps.map((step, index) => <article key={step.title} className="folha p-6"><span className="grid h-11 w-11 place-items-center rounded-full border-[3px] border-foreground bg-secondary font-display text-xl font-extrabold">{index + 1}</span><h3 className="mt-5 text-2xl font-extrabold">{step.title}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{step.description}</p></article>)}
             </div>
           </div>
         </section>
 
         {config.drawing && <section className="container mx-auto px-4 py-14 md:py-20"><div className="mx-auto max-w-5xl"><DrawingShowcase /></div></section>}
 
-        <section className="container mx-auto px-4 pb-16 pt-14 text-center">
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white shadow-lg"><BookOpen /></span>
-          <h2 className="mt-5 font-display text-3xl font-black">Prontos para começar?</h2>
-          <p className="mx-auto mt-3 max-w-lg text-muted-foreground">Vocês poderão testar, voltar e mudar as escolhas antes de finalizar a aventura.</p>
-          <Link to={config.startHref} className="mt-7 inline-flex items-center rounded-full bg-primary px-7 py-4 font-extrabold text-white shadow-lg hover:bg-primary-dark">{config.startLabel}<Sparkles className="ml-2" size={19} /></Link>
-        </section>
       </main>
+      <Footer />
     </div>
   );
 }

@@ -5,21 +5,21 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-base font-bold ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0 transform active:scale-95",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-base font-bold ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0 transform active:scale-95",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 shadow-lg hover:shadow-xl",
+        default: "bg-primary text-primary-foreground shadow-[0_3px_0_hsl(var(--primary-dark))] hover:-translate-y-0.5 hover:bg-primary-dark",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border-2 border-primary bg-background text-primary hover:bg-primary hover:text-primary-foreground hover:scale-105",
+          "border-2 border-foreground bg-card text-foreground hover:bg-foreground hover:text-card",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 hover:scale-105 shadow-lg hover:shadow-xl",
-        accent: "bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 shadow-lg hover:shadow-xl",
+          "bg-secondary text-secondary-foreground shadow-[0_3px_0_hsl(var(--secondary-dark))] hover:-translate-y-0.5",
+        accent: "bg-accent text-accent-foreground hover:bg-accent-dark",
         playful:
-          "bg-gradient-to-r from-primary to-accent text-primary-foreground hover:brightness-105 hover:scale-[1.03] shadow-lg hover:shadow-xl",
-        ghost: "hover:bg-muted hover:text-primary",
+          "bg-primary text-primary-foreground shadow-[0_3px_0_hsl(var(--primary-dark))] hover:-translate-y-0.5 hover:bg-primary-dark",
+        ghost: "hover:bg-muted hover:text-foreground",
 
         link: "text-primary underline-offset-4 hover:underline",
       },

@@ -5,7 +5,7 @@ type GenerateCharactersResponse = {
   error?: string;
 };
 
-export type CharacterStyle = "3d" | "2d" | "vector";
+export type CharacterStyle = "2d" | "3d" | "crayon";
 
 export async function generateCharacterInterpretations(
   imageDataUrl: string,

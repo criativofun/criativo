@@ -7,7 +7,6 @@ import {
   Check,
   RefreshCw,
   ShieldCheck,
-  Sparkles,
   BookOpen,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,6 +18,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import Header from "@/components/Header";
 import { CharacterStyle, generateCharacterInterpretations } from "@/lib/ai";
 import { generateStorybook, Storybook } from "@/lib/story";
+import nuvenzinha from "@/assets/brand/nuvenzinha.webp";
+import estiloIlustracao from "@/assets/exemplos/estilo-ilustracao.webp";
+import estilo3d from "@/assets/exemplos/estilo-3d.webp";
+import estiloGiz from "@/assets/exemplos/estilo-giz.webp";
 
 const TOTAL_STEPS = 5;
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
@@ -32,13 +35,13 @@ const loadingMessages = [
 
 const characterStyles: Array<{
   value: CharacterStyle;
-  emoji: string;
+  image: string;
   label: string;
   description: string;
 }> = [
-  { value: "3d", emoji: "✨", label: "3D cinematográfico", description: "Volume, luz e magia de animação" },
-  { value: "2d", emoji: "🖍️", label: "Ilustração 2D", description: "Acabamento de livro infantil" },
-  { value: "vector", emoji: "◆", label: "Vetor moderno", description: "Formas limpas e cores marcantes" },
+  { value: "2d", image: estiloIlustracao, label: "Ilustração", description: "Aquarela de livro infantil" },
+  { value: "3d", image: estilo3d, label: "3D fofinho", description: "Como pelúcia de filme de animação" },
+  { value: "crayon", image: estiloGiz, label: "Giz de cera", description: "Traço de giz, colorido e rabiscado" },
 ];
 
 const adventures = [
@@ -59,7 +62,7 @@ const Create = () => {
   const [messageIndex, setMessageIndex] = useState(0);
   const [selectedCharacter, setSelectedCharacter] = useState<string | null>(null);
   const [generatedCharacters, setGeneratedCharacters] = useState<string[]>([]);
-  const [characterStyle, setCharacterStyle] = useState<CharacterStyle>("3d");
+  const [characterStyle, setCharacterStyle] = useState<CharacterStyle>("2d");
   const [characterData, setCharacterData] = useState({
     name: "",
     personality: "",
@@ -166,11 +169,11 @@ const Create = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-primary/10 via-background to-background">
+    <div className="min-h-screen">
       <Header />
 
       <div className="container mx-auto px-4 py-8">
-        <div className="max-w-2xl mx-auto mb-8">
+        <div className="max-w-3xl mx-auto mb-8">
           <div className="flex justify-between items-center mb-3">
             <Button variant="ghost" onClick={goBack} className="gap-2 font-bold" disabled={step === 1}>
               <ArrowLeft size={18} />
@@ -180,101 +183,154 @@ const Create = () => {
               Passo {step} de {TOTAL_STEPS}
             </span>
           </div>
-          <div className="w-full bg-muted rounded-full h-3 overflow-hidden">
-            <div
-              className="bg-gradient-to-r from-primary to-accent h-3 rounded-full transition-all duration-500"
-              style={{ width: `${(step / TOTAL_STEPS) * 100}%` }}
-            />
-          </div>
+          <ol className="flex items-center" aria-label={`Passo ${step} de ${TOTAL_STEPS}`}>
+            {Array.from({ length: TOTAL_STEPS }, (_, i) => i + 1).map((n) => (
+              <li key={n} className="flex flex-1 items-center last:flex-none">
+                <span
+                  className={`h-5 w-5 shrink-0 rounded-full border-[3px] border-foreground transition-colors ${
+                    n <= step ? "bg-primary" : "bg-card"
+                  }`}
+                />
+                {n < TOTAL_STEPS && (
+                  <span className={`mx-1 h-[3px] flex-1 rounded-full ${n < step ? "bg-primary" : "bg-foreground/25"}`} />
+                )}
+              </li>
+            ))}
+          </ol>
         </div>
 
-        <div className="max-w-2xl mx-auto">
-          {/* Passo 1 — Envie o desenho */}
+        <div className={`mx-auto ${step === 1 ? "max-w-5xl" : "max-w-2xl"}`}>
+          {/* Passo 1 — Mostre o desenho */}
           {step === 1 && !isThinking && (
-            <Card className="border-2 border-primary/20 shadow-xl rounded-3xl">
-              <CardHeader className="text-center">
-                <CardTitle className="font-display text-2xl md:text-3xl font-extrabold">
-                  Envie o desenho
-                </CardTitle>
-                <p className="text-muted-foreground">
-                  Tire uma foto ou escolha uma imagem do desenho.
-                </p>
-              </CardHeader>
-              <CardContent className="space-y-5">
-                {uploadedImage ? (
-                  <div className="space-y-4">
-                    <div className="rounded-2xl border-2 border-primary/30 bg-muted/40 p-3">
+            <section className="space-y-8" aria-labelledby="passo-1-titulo">
+              <h1 id="passo-1-titulo" className="text-center text-4xl font-extrabold md:text-5xl">
+                Mostre o <span className="giz-sublinhado">desenho</span>
+              </h1>
+
+              <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.1fr]">
+                {/* Folha com o desenho */}
+                <div className="folha relative -rotate-1 p-5 md:p-6">
+                  <span className="fita -left-5 top-3 -rotate-[38deg]" aria-hidden="true" />
+                  <span className="fita -right-5 top-3 rotate-[38deg]" aria-hidden="true" />
+                  {uploadedImage ? (
+                    <div className="space-y-4">
                       <img
                         src={uploadedImage}
                         alt="Pré-visualização do desenho enviado"
-                        className="max-h-72 w-full object-contain rounded-xl"
+                        className="max-h-80 w-full rounded-md object-contain"
                       />
+                      <div className="flex flex-col gap-3 sm:flex-row">
+                        <Button
+                          variant="outline"
+                          size="lg"
+                          className="flex-1"
+                          onClick={() => fileInputRef.current?.click()}
+                        >
+                          <RefreshCw />
+                          Trocar desenho
+                        </Button>
+                        <Button variant="ghost" size="lg" className="text-destructive" onClick={removeDrawing}>
+                          <Trash2 />
+                          Remover
+                        </Button>
+                      </div>
                     </div>
-                    <div className="flex flex-col sm:flex-row gap-3">
-                      <Button
-                        variant="outline"
-                        size="lg"
-                        className="flex-1 gap-2"
-                        onClick={() => fileInputRef.current?.click()}
-                      >
-                        <RefreshCw size={18} />
-                        Trocar desenho
-                      </Button>
-                      <Button variant="ghost" size="lg" className="gap-2 text-destructive" onClick={removeDrawing}>
-                        <Trash2 size={18} />
-                        Remover
-                      </Button>
+                  ) : (
+                    <div className="flex min-h-72 flex-col items-center justify-center gap-5 rounded-lg border-[3px] border-dashed border-foreground/40 p-6 text-center">
+                      <Camera className="h-14 w-14 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                      <p className="font-display text-2xl font-bold">Tire uma foto ou escolha uma imagem</p>
+                      <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                        <Button size="lg" onClick={() => cameraInputRef.current?.click()}>
+                          <Camera />
+                          Usar a câmera
+                        </Button>
+                        <Button variant="outline" size="lg" onClick={() => fileInputRef.current?.click()}>
+                          <ImagePlus />
+                          Escolher imagem
+                        </Button>
+                      </div>
+                      <p className="text-sm text-muted-foreground">JPG ou PNG, até 10 MB</p>
                     </div>
+                  )}
+                </div>
+
+                {/* Dica da Nuvenzinha + estilos */}
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <img src={nuvenzinha} alt="" aria-hidden="true" className="w-24 shrink-0 -rotate-6 md:w-28" />
+                    <p className="relative rounded-[1.75rem] border-[3px] border-foreground bg-card px-5 py-3 font-display text-lg font-bold leading-snug">
+                      Uma foto bem de cima, com luz, fica perfeita!
+                    </p>
                   </div>
-                ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <button
-                      type="button"
-                      onClick={() => cameraInputRef.current?.click()}
-                      className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-primary/40 p-8 hover:border-primary hover:bg-primary/5 transition-colors"
-                    >
-                      <Camera className="w-9 h-9 text-primary" />
-                      <span className="font-bold text-foreground">Usar a câmera</span>
-                      <span className="text-sm text-muted-foreground">Direto do celular</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-accent/40 p-8 hover:border-accent hover:bg-accent/5 transition-colors"
-                    >
-                      <ImagePlus className="w-9 h-9 text-accent" />
-                      <span className="font-bold text-foreground">Escolher imagem</span>
-                      <span className="text-sm text-muted-foreground">JPG ou PNG até 10MB</span>
-                    </button>
-                  </div>
-                )}
 
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/jpeg,image/png"
-                  className="hidden"
-                  onChange={handleImageUpload}
-                />
-                <input
-                  ref={cameraInputRef}
-                  type="file"
-                  accept="image/jpeg,image/png"
-                  capture="environment"
-                  className="hidden"
-                  onChange={handleImageUpload}
-                />
+                  <fieldset>
+                    <legend className="mb-4 font-display text-2xl font-extrabold">Escolha um estilo</legend>
+                    <div className="grid grid-cols-3 gap-3">
+                      {characterStyles.map((style) => {
+                        const selected = characterStyle === style.value;
+                        return (
+                          <button
+                            key={style.value}
+                            type="button"
+                            aria-pressed={selected}
+                            onClick={() => setCharacterStyle(style.value)}
+                            className={`relative rounded-xl border-[3px] bg-card p-1.5 text-left transition-all ${
+                              selected
+                                ? "border-primary shadow-[0_4px_0_hsl(var(--primary-dark))]"
+                                : "border-transparent shadow-sm hover:border-foreground/30"
+                            }`}
+                          >
+                            <img
+                              src={style.image}
+                              alt=""
+                              className="aspect-square w-full rounded-lg object-cover"
+                            />
+                            <span className="block px-1 pt-2 font-display text-base font-extrabold leading-tight md:text-lg">
+                              {style.label}
+                            </span>
+                            <span className="hidden px-1 pb-1 text-xs text-muted-foreground sm:block">
+                              {style.description}
+                            </span>
+                            {selected && (
+                              <span className="absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full bg-primary text-primary-foreground shadow">
+                                <Check size={16} strokeWidth={3} />
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
 
-                {uploadError && (
-                  <p
-                    role="alert"
-                    className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-bold text-destructive"
-                  >
-                    {uploadError}
-                  </p>
-                )}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png"
+                className="hidden"
+                onChange={handleImageUpload}
+              />
+              <input
+                ref={cameraInputRef}
+                type="file"
+                accept="image/jpeg,image/png"
+                capture="environment"
+                className="hidden"
+                onChange={handleImageUpload}
+              />
 
-                <label className="flex items-start gap-3 rounded-2xl bg-muted/60 p-4 cursor-pointer">
+              {uploadError && (
+                <p
+                  role="alert"
+                  className="mx-auto max-w-2xl rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-bold text-destructive"
+                >
+                  {uploadError}
+                </p>
+              )}
+
+              <div className="mx-auto max-w-2xl space-y-4">
+                <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-card/80 p-4">
                   <Checkbox
                     checked={consent}
                     onCheckedChange={(value) => setConsent(value === true)}
@@ -285,45 +341,20 @@ const Create = () => {
                   </span>
                 </label>
 
-                <p className="flex items-start gap-2 text-xs text-muted-foreground">
-                  <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-primary" />
-                  Uso acompanhado por um adulto. O desenho só será utilizado após o consentimento do responsável.
-                </p>
-
-                <fieldset className="space-y-3">
-                  <legend className="font-display text-lg font-extrabold text-foreground">
-                    Como ele deve ganhar vida?
-                  </legend>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {characterStyles.map((style) => (
-                      <button
-                        key={style.value}
-                        type="button"
-                        aria-pressed={characterStyle === style.value}
-                        onClick={() => setCharacterStyle(style.value)}
-                        className={`rounded-2xl border-2 p-4 text-left transition-all ${
-                          characterStyle === style.value
-                            ? "border-primary bg-primary/10 shadow-md"
-                            : "border-border hover:border-primary/50"
-                        }`}
-                      >
-                        <span className="block text-2xl mb-2" aria-hidden="true">{style.emoji}</span>
-                        <span className="block font-bold text-sm text-foreground">{style.label}</span>
-                        <span className="block text-xs text-muted-foreground mt-1">{style.description}</span>
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-
                 <Button
                   onClick={generateCharacters}
                   disabled={!uploadedImage || !consent}
                   size="xl"
-                  variant="playful"
                   className="w-full"
                 >
-                  Dar vida a este desenho
+                  Dar vida ao desenho
                 </Button>
+
+                <p className="flex items-start justify-center gap-2 text-center text-xs text-muted-foreground">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
+                  Uso acompanhado por um adulto. O desenho só é usado depois do consentimento do responsável.
+                </p>
+
                 {generationError && (
                   <p
                     role="alert"
@@ -332,23 +363,17 @@ const Create = () => {
                     {generationError}
                   </p>
                 )}
-              </CardContent>
-            </Card>
+              </div>
+            </section>
           )}
 
           {/* Processando */}
           {isThinking && (
-            <Card className="border-2 border-primary/20 shadow-xl rounded-3xl">
-              <CardContent className="py-16 text-center space-y-6">
-                <div className="mx-auto w-20 h-20 rounded-full bg-primary/15 flex items-center justify-center">
-                  <Sparkles className="w-10 h-10 text-primary animate-bounce-gentle" />
-                </div>
-                <p className="font-display text-xl md:text-2xl font-bold text-foreground">
-                  {loadingMessages[messageIndex]}
-                </p>
-                <p className="text-muted-foreground">Isso leva só alguns segundos.</p>
-              </CardContent>
-            </Card>
+            <div className="folha mx-auto max-w-2xl rounded-lg px-6 py-16 text-center" role="status">
+              <img src={nuvenzinha} alt="" aria-hidden="true" className="mx-auto w-32 animate-bounce-gentle" />
+              <p className="mt-6 font-display text-2xl font-bold md:text-3xl">{loadingMessages[messageIndex]}</p>
+              <p className="mt-2 text-muted-foreground">Isso leva só alguns segundos.</p>
+            </div>
           )}
 
           {/* Passo 2 — Conheça o personagem */}

@@ -1,33 +1,53 @@
 # crIAtivo
 
-Onde a imaginação das crianças ganha vida.
+Todo desenho tem uma história.
 
-O crIAtivo transforma desenhos infantis em personagens únicos e livros
-ilustrados para famílias criarem e guardarem juntas.
+O crIAtivo transforma desenhos infantis em personagens e livros ilustrados para
+as famílias criarem e guardarem juntas. Site: [criativo.fun](https://criativo.fun).
 
-## Protótipo navegável
+## Dois caminhos
 
-A versão inicial inclui a landing page e o fluxo demonstrativo:
+- **Do desenho à história** (`/desenho` → `/create`): a criança desenha, o
+  adulto fotografa, a IA transforma o desenho em personagem (estilos
+  Ilustração, 3D fofinho ou Giz de cera) e escreve uma história guiada pela
+  aventura escolhida.
+- **A família vira história** (`/elenco` → `/familia`): a família é montada com
+  personagens prontos (adultos, crianças e pets) e entra em histórias já
+  escritas, trocando só os personagens.
 
-`desenho → personagem → aventura → prévia do livro`
-
-O protótipo não possui dependências. Abra `index.html` no navegador ou execute:
+## Rodar localmente
 
 ```bash
-python3 -m http.server 8000
+npm install
+cp .env.example .env   # preencha VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY
+npm run dev
 ```
 
-Depois acesse `http://localhost:8000`.
+`npm run build` gera a versão de produção em `dist/`. Todo push na `main`
+publica o site no GitHub Pages (`.github/workflows/deploy-pages.yml`).
 
 ## Estrutura
 
-- `index.html`: conteúdo e interface principal
-- `src/styles.css`: identidade visual e responsividade
-- `src/app.js`: navegação e estado do fluxo de criação
+- `src/pages/`: páginas (home, modos, fluxo de criação, estúdio da família)
+- `src/components/`: seções da home, cabeçalho, rodapé e componentes de UI
+- `src/assets/brand/`: logo e a Nuvenzinha, mascote da marca
+- `src/assets/exemplos/`: imagens de exemplo (o dragão de giz e a família)
+- `src/lib/`: chamadas para as funções de IA
+- `supabase/functions/`: funções `generate-character` e `generate-story`
 - `docs/`: estratégia, experiência e arquitetura do produto
-- `assets/`: logos, ícones e materiais gráficos
 
-## Estado atual
+## Identidade
 
-O upload, a transformação do desenho e a geração do livro são simulados. A
-interface já delimita onde autenticação, armazenamento e IA serão integrados.
+- Cores: papel creme `#FBF3E8`, azul-marinho `#0E1A55`, laranja `#D93912`,
+  amarelo `#F7B21A`, azul `#1F6FEB` (tokens em `src/index.css`)
+- Fontes: Shantell Sans (títulos) e Nunito (texto)
+- Mascote: Nuvenzinha
+
+## Estilos de personagem
+
+O front envia `2d` (Ilustração), `3d` (3D fofinho) ou `crayon` (Giz de cera)
+para `generate-character`. Depois de mudar os estilos, publique a função de novo:
+
+```bash
+supabase functions deploy generate-character
+```

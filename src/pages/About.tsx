@@ -1,7 +1,7 @@
 import { Heart, Users, Lightbulb, Target } from "lucide-react";
 import Header from "@/components/Header";
 import { Card, CardContent } from "@/components/ui/card";
-import mascotImage from "@/assets/mascot-character.jpg";
+import mascotImage from "@/assets/brand/nuvenzinha.webp";
 
 const About = () => {
   const values = [
@@ -32,7 +32,7 @@ const About = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/5 via-secondary/5 to-accent/5">
+    <div className="min-h-screen ">
       <Header />
       
       <div className="container mx-auto px-4 py-16">
@@ -75,17 +75,17 @@ const About = () => {
           <div className="text-center">
             <img 
               src={mascotImage} 
-              alt="Mascote do crIAtivo" 
-              className="w-80 h-80 object-cover rounded-full mx-auto shadow-2xl animate-float"
+              alt="Nuvenzinha, a mascote do crIAtivo"
+              className="w-72 mx-auto animate-float"
             />
             <p className="mt-6 text-lg font-semibold text-foreground">
-              Conheça nosso mascote! 🌟
+              Essa é a Nuvenzinha, a mascote do crIAtivo.
             </p>
           </div>
         </div>
 
         {/* Mission */}
-        <div className="bg-gradient-to-r from-primary/10 to-accent/10 rounded-3xl p-8 md:p-12 mb-20">
+        <div className="bg-card/70 border border-border/70 rounded-3xl p-8 md:p-12 mb-20">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Nossa Missão</h2>
             <p className="text-xl text-muted-foreground max-w-4xl mx-auto">
@@ -140,12 +140,12 @@ const About = () => {
         </div>
 
         {/* CTA */}
-        <div className="text-center bg-gradient-to-r from-primary via-secondary to-accent rounded-3xl p-8 md:p-12 text-white">
+        <div className="text-center bg-foreground rounded-3xl p-8 md:p-12 text-card">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Pronto para Começar a Magia?
           </h2>
           <p className="text-xl mb-8 opacity-90">
-            Junte-se a milhares de famílias que já descobriram a alegria de criar histórias juntas!
+            Escolham um desenho, ou montem a família, e criem a primeira história juntos.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a 
