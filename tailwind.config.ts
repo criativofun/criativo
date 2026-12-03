@@ -20,7 +20,7 @@ export default {
 		extend: {
 			fontFamily: {
 				sans: ['Nunito', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-				display: ['"Baloo 2"', 'Nunito', 'ui-sans-serif', 'sans-serif']
+				display: ['"Shantell Sans"', 'Nunito', 'ui-sans-serif', 'sans-serif']
 			},
 			colors: {
 				border: 'hsl(var(--border))',

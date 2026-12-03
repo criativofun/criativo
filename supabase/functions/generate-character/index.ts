@@ -6,17 +6,17 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-type CharacterStyle = "3d" | "2d" | "vector";
+type CharacterStyle = "3d" | "2d" | "crayon";
 
 const styleProfiles: Record<CharacterStyle, { artDirection: string }> = {
   "3d": {
     artDirection: `um personagem CGI 3D cinematográfico, reconstruído como um modelo tridimensional completo e não como uma pintura. Use cabeça, corpo, braços, roupa e acessórios com volume real; formas arredondadas; pele e materiais macios; tecido com espessura e costuras sutis; olhos com reflexos; iluminação de estúdio com luz principal, luz de recorte e sombras de contato; profundidade de campo suave; renderização premium de longa-metragem de animação familiar. O resultado deve parecer um boneco 3D fotografado em um estúdio, com profundidade e presença física. PROIBIDO: aquarela, papel, textura de papel, lápis, giz, pinceladas, line art, contornos desenhados, ilustração plana ou aparência 2D`,
   },
   "2d": {
-    artDirection: "ilustração 2D sofisticada de livro infantil, com desenho orgânico, formas expressivas, pintura digital rica, textura delicada e acabamento editorial",
+    artDirection: "ilustração 2D sofisticada de livro infantil clássico, com contorno orgânico e confiante, pintura em aquarela e guache com manchas suaves, textura delicada de papel e acabamento editorial",
   },
-  vector: {
-    artDirection: "personagem em ilustração vetorial moderna, com silhueta clara, formas geométricas limpas, contornos bem resolvidos, cores marcantes e gradientes muito sutis",
+  crayon: {
+    artDirection: "ilustração profissional em giz de cera e lápis de cor, com camadas de traços visíveis e vibrantes, granulação do papel aparente, aparência feita à mão, porém caprichada e encantadora",
   },
 };
 
@@ -124,7 +124,7 @@ Deno.serve(async (request) => {
     if (!match) return json({ error: "O desenho precisa estar em JPG ou PNG." }, 400);
 
     const [, mimeType, imageData] = match;
-    const selectedStyle: CharacterStyle = style === "2d" || style === "vector" ? style : "3d";
+    const selectedStyle: CharacterStyle = style === "2d" || style === "crayon" ? style : "3d";
     const profile = styleProfiles[selectedStyle];
     const image = await generateVariant(apiKey, imageData, mimeType, profile.artDirection);
     const images = [image];

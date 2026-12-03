@@ -189,7 +189,7 @@ const FamilyStudio = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f8fc] text-foreground">
+    <div className="min-h-screen text-foreground">
       <Header />
       <main className="mx-auto max-w-[1500px] px-4 py-6 md:px-8 md:py-9">
         <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -198,10 +198,10 @@ const FamilyStudio = () => {
               <ArrowLeft size={17} /> Voltar ao início
             </Link>
             <div className="flex items-center gap-3">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-primary to-[#7267e8] text-white shadow-lg"><UsersRound /></span>
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-secondary text-foreground border-2 border-foreground"><UsersRound /></span>
               <div>
-                <p className="text-xs font-black uppercase tracking-[.2em] text-primary">Experiência experimental</p>
-                <h1 className="font-display text-3xl font-black md:text-4xl">Crie seu elenco</h1>
+                <p className="text-sm font-bold text-muted-foreground">Experiência experimental</p>
+                <h1 className="text-3xl font-extrabold md:text-4xl">Crie seu elenco</h1>
               </div>
             </div>
             <p className="mt-3 max-w-xl text-muted-foreground">Monte os personagens como em um game. Depois, escolha quem vai viver cada aventura.</p>
@@ -224,7 +224,7 @@ const FamilyStudio = () => {
               })}
             </nav>
 
-            <section className="relative order-1 min-h-[520px] overflow-hidden rounded-[2.2rem] border bg-gradient-to-b from-[#eaf5ff] via-white to-[#fff4db] shadow-sm lg:order-2">
+            <section className="relative order-1 min-h-[520px] overflow-hidden rounded-[2.2rem] border bg-card shadow-sm lg:order-2">
               <div className="absolute left-5 top-5 z-10 rounded-full border bg-white/90 px-4 py-2 text-sm font-black shadow-sm backdrop-blur">{displayName}</div>
               <div className="absolute right-5 top-5 z-10 flex gap-2">
                 <Button variant="outline" size="sm" onClick={randomize} className="gap-2 rounded-full bg-white"><Dices size={17} /> Surpreenda-me</Button>
@@ -237,7 +237,7 @@ const FamilyStudio = () => {
 
             <section className="order-3 flex min-h-[520px] flex-col rounded-[2.2rem] border bg-white p-5 shadow-sm md:p-7">
               <div className="mb-6">
-                <p className="text-xs font-black uppercase tracking-[.2em] text-accent">Personalização</p>
+                
                 <h2 className="mt-1 font-display text-2xl font-black">{categories.find((item) => item.value === category)?.label}</h2>
               </div>
 
@@ -298,7 +298,7 @@ const FamilyStudio = () => {
 
         {!showStory && <section className="mt-5 rounded-3xl border bg-white p-5 shadow-sm">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div><p className="text-xs font-black uppercase tracking-[.2em] text-accent">Personagens salvos</p><h2 className="font-display text-2xl font-black">Quem vai viver a aventura?</h2></div>
+            <div><h2 className="font-display text-2xl font-black">Quem vai viver a aventura?</h2></div>
             <Button variant="playful" size="lg" disabled={!cast.length} onClick={() => setShowStory(true)} className="gap-2 rounded-2xl"><Sparkles size={19} />Ver história demonstrativa</Button>
           </div>
           <div className="mt-5 flex gap-3 overflow-x-auto pb-2">

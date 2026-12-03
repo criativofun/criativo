@@ -1,21 +1,13 @@
-const Logo = ({ size = "default" }: { size?: "small" | "default" | "large" }) => {
-  const sizeClasses = {
-    small: "text-2xl",
-    default: "text-4xl md:text-5xl",
-    large: "text-5xl md:text-7xl"
-  };
+import logo from "@/assets/brand/logo-horizontal.webp";
 
-  return (
-    <div
-      className={`criativo-logo ${sizeClasses[size]}`}
-      aria-label="crIAtivo"
-    >
-      <span>cr</span>
-      <strong>IA</strong>
-      <span>tivo</span>
-      <i aria-hidden="true">.</i>
-    </div>
-  );
+const sizes = {
+  small: "h-12 md:h-14",
+  default: "h-14 md:h-16",
+  large: "h-20 md:h-24",
 };
+
+const Logo = ({ size = "default" }: { size?: keyof typeof sizes }) => (
+  <img src={logo} alt="crIAtivo" className={`${sizes[size]} w-auto select-none`} draggable={false} />
+);
 
 export default Logo;

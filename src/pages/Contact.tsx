@@ -77,7 +77,7 @@ const Contact = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/5 via-secondary/5 to-accent/5">
+    <div className="min-h-screen ">
       <Header />
       
       <div className="container mx-auto px-4 py-16">
@@ -190,7 +190,7 @@ const Contact = () => {
             </div>
 
             {/* Support Hours */}
-            <Card className="bg-gradient-to-r from-primary/10 to-accent/10">
+            <Card className="bg-card/70 border border-border/70">
               <CardContent className="p-6 text-center">
                 <Heart className="w-12 h-12 text-accent mx-auto mb-4" />
                 <h3 className="text-xl font-bold text-foreground mb-2">
@@ -228,7 +228,7 @@ const Contact = () => {
         </div>
 
         {/* CTA */}
-        <div className="text-center bg-gradient-to-r from-primary via-secondary to-accent rounded-3xl p-8 md:p-12 text-white">
+        <div className="text-center bg-foreground rounded-3xl p-8 md:p-12 text-card">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Ainda tem dúvidas?
           </h2>
